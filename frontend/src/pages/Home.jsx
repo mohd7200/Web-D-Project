@@ -65,6 +65,58 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Specialties */}
+      <section className="section">
+        <div className="section-header">
+          <div>
+            <h2 className="section-title">Browse by Specialty</h2>
+            <p className="section-subtitle">Click a specialty card to see matching doctors</p>
+          </div>
+        </div>
+
+        <div className="specialty-grid">
+          {SPECIALTIES.map((item) => (
+            <button
+              key={item.name}
+              type="button"
+              className="specialty-card"
+              onClick={() => navigate(`/doctors?specialty=${encodeURIComponent(item.name)}`)}
+            >
+              <div className="specialty-emoji">{item.icon}</div>
+              <div className="specialty-name">{item.name}</div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Doctors */}
+      <section className="section">
+        <div className="section-header">
+          <div>
+            <h2 className="section-title">Featured Doctors</h2>
+            <p className="section-subtitle">Friendly specialists available this week</p>
+          </div>
+          <Link to="/doctors" className="btn btn-outline btn-sm">
+            View All Doctors →
+          </Link>
+        </div>
+
+        {loading ? (
+          <div className="empty-state">Loading doctors...</div>
+        ) : doctors.length === 0 ? (
+          <div className="empty-state">
+            <h3>Could not load doctors</h3>
+            <p>Make sure the backend server is running on port 5000.</p>
+          </div>
+        ) : (
+          <div className="doctors-grid">
+            {doctors.map((doctor) => (
+              <DoctorCard key={doctor._id} doctor={doctor} />
+            ))}
+          </div>
+        )}
+      </section>
+
           </div>
   );
 }
