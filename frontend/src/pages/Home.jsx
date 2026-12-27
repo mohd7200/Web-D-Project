@@ -117,6 +117,33 @@ export default function Home() {
         )}
       </section>
 
+      {/* How It Works */}
+      <section className="section">
+        <div className="section-header">
+          <div>
+            <h2 className="section-title">How It Works</h2>
+            <p className="section-subtitle">Three simple steps to visit your doctor</p>
           </div>
+        </div>
+
+        <div className="steps-grid">
+          <div className="card card-hover step-card">
+            <div className="step-num">1</div>
+            <h3>Choose a Doctor</h3>
+            <p>Search by name or pick a specialty that fits your health concern.</p>
+          </div>
+          <div className="card card-hover step-card">
+            <div className="step-num">2</div>
+            <h3>Pick Date & Slot</h3>
+            <p>Fill out your basic details and select a morning, afternoon, or evening slot.</p>
+          </div>
+          <div className="card card-hover step-card">
+            <div className="step-num">3</div>
+            <h3>Track or Reschedule</h3>
+            <p>View status, confirm, edit, or cancel appointments anytime from Appointments page.</p>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
