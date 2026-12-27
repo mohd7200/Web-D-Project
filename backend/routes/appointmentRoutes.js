@@ -94,5 +94,103 @@ router.post('/', optionalAuth, async (req, res) => {
   }
 });
 
+// PUT /api/appointments/:id (reschedule / edit details)
+router.put('/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { date, timeSlot, reason, phone } = req.body;
+
+    if (isMongoConnected()) {
+      const updated = await Appointment.findByIdAndUpdate(
+        id,
+        {
+          ...(date && { date }),
+          ...(timeSlot && { timeSlot }),
+          ...(reason !== undefined && { reason: reason.trim() }),
+          ...(phone && { phone: phone.trim() }),
+        },
+        { new: true }
+      );
+      if (!updated) return res.status(404).json({ message: 'Appointment not found.' });
+      return res.json(updated);
+    }
+
+    const db = store.readDB();
+    const index = db.appointments.findIndex((a) => a._id === id);
+    if (index === -1) return res.status(404).json({ message: 'Appointment not found.' });
+
+    db.appointments[index] = {
+      ...db.appointments[index],
+      ...(date && { date }),
+      ...(timeSlot && { timeSlot }),
+      ...(reason !== undefined && { reason: reason.trim() }),
+      ...(phone && { phone: phone.trim() }),
+      updatedAt: new Date().toISOString(),
+    };
+    store.writeDB(db);
+    res.json(db.appointments[index]);
+  } catch (err) {
+    res.status(500).json({ message: 'Failed to update appointment.', error: err.message });
+  }
+});
+
+// PATCH /api/appointments/:id/status
+router.patch('/:id/status', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    if (!ALLOWED_STATUSES.includes(status)) {
+      return res.status(400).json({ message: 'Invalid status value.' });
+    }
+
+    if (isMongoConnected()) {
+      const updated = await Appointment.findByIdAndUpdate(
+        id,
+        { status },
+        { new: true }
+      );
+      if (!updated) return res.status(404).json({ message: 'Appointment not found.' });
+      return res.json(updated);
+    }
+
+    const db = store.readDB();
+    const index = db.appointments.findIndex((a) => a._id === id);
+    if (index === -1) return res.status(404).json({ message: 'Appointment not found.' });
+
+    db.appointments[index] = {
+      ...db.appointments[index],
+      status,
+      updatedAt: new Date().toISOString(),
+    };
+    store.writeDB(db);
+    res.json(db.appointments[index]);
+  } catch (err) {
+    res.status(500).json({ message: 'Failed to update status.', error: err.message });
+  }
+});
+
+// DELETE /api/appointments/:id
+router.delete('/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (isMongoConnected()) {
+      const deleted = await Appointment.findByIdAndDelete(id);
+      if (!deleted) return res.status(404).json({ message: 'Appointment not found.' });
+      return res.json({ message: 'Appointment deleted.', id });
+    }
+
+    const db = store.readDB();
+    const index = db.appointments.findIndex((a) => a._id === id);
+    if (index === -1) return res.status(404).json({ message: 'Appointment not found.' });
+
+    db.appointments.splice(index, 1);
+    store.writeDB(db);
+    res.json({ message: 'Appointment deleted.', id });
+  } catch (err) {
+    res.status(500).json({ message: 'Failed to delete appointment.', error: err.message });
+  }
+});
 
 module.exports = router;
