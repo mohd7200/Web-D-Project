@@ -63,3 +63,109 @@ textarea {
   padding: 28px 20px 60px;
 }
 
+/* ---------- Navbar ---------- */
+.navbar {
+  background: var(--white);
+  border-bottom: 1.5px solid var(--brown-soft);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 16px rgba(74, 44, 29, 0.05);
+}
+
+.navbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  transition: transform 0.2s ease;
+}
+
+.brand:hover {
+  transform: scale(1.03);
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--brown-dark);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  box-shadow: 0 6px 14px rgba(74, 44, 29, 0.25);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.brand:hover .brand-icon {
+  background: var(--brown-mid);
+  transform: rotate(-4deg);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 0.22s ease;
+}
+
+.nav-link:hover {
+  background: var(--cream-bg);
+  color: var(--brown-dark);
+  transform: translateY(-1px);
+}
+
+.nav-link.active {
+  background: var(--brown-dark);
+  color: var(--white);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-pill {
+  background: var(--cream-bg);
+  border: 1px solid var(--brown-soft);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--brown-dark);
+}
+
+.menu-toggle {
+  display: none;
+  background: var(--cream-bg);
+  border: 1.5px solid var(--brown-soft);
+  color: var(--brown-dark);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
