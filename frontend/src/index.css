@@ -564,3 +564,33 @@ textarea {
   color: var(--text-muted);
 }
 
+/* ---------- Steps Grid ---------- */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.step-num {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--brown-dark);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.step-card h3 {
+  color: var(--brown-dark);
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+
+.step-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
