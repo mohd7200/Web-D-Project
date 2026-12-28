@@ -728,3 +728,40 @@ textarea.form-control {
   box-shadow: 0 6px 14px rgba(74, 44, 29, 0.2);
 }
 
+/* ---------- Summary Box ---------- */
+.summary-box h3 {
+  color: var(--brown-dark);
+  margin-bottom: 14px;
+  font-size: 1.15rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--brown-soft);
+  font-size: 0.89rem;
+}
+
+.summary-row span:first-child {
+  color: var(--text-muted);
+}
+
+.summary-row strong {
+  color: var(--brown-dark);
+  text-align: right;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--cream-bg);
+  color: var(--brown-dark);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
