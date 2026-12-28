@@ -1,0 +1,65 @@
+/* =========================================
+   MediCare — Simple Brown & White Theme
+   Clean curved boxes + smooth hover effects
+   ========================================= */
+
+:root {
+  --brown-dark: #4a2c1d;      /* Espresso brown (primary) */
+  --brown-mid: #6f452e;       /* Coffee brown (hover / accents) */
+  --brown-accent: #a67552;    /* Warm caramel (borders / badges) */
+  --brown-soft: #e9dfd5;      /* Soft border & pill bg */
+  --cream-bg: #f8f4ef;        /* Warm white page backdrop */
+  --white: #ffffff;           /* Crisp white card surface */
+  --text-main: #332118;       /* Dark cocoa body text */
+  --text-muted: #765f52;      /* Warm muted text */
+
+  --shadow-sm: 0 6px 18px rgba(74, 44, 29, 0.06);
+  --shadow-md: 0 12px 28px rgba(74, 44, 29, 0.12);
+  --shadow-hover: 0 18px 36px rgba(74, 44, 29, 0.18);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cream-bg);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
