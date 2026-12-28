@@ -204,6 +204,84 @@ export default function Appointments() {
         </div>
       )}
 
+      {/* Edit / Reschedule Modal */}
+      {editing && (
+        <div className="modal-backdrop" onClick={() => setEditing(null)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3>Reschedule Appointment</h3>
+              <button type="button" className="close-btn" onClick={() => setEditing(null)}>
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveEdit}>
+              <div className="form-group">
+                <label htmlFor="editDate">Date</label>
+                <input
+                  id="editDate"
+                  type="date"
+                  className="form-control"
+                  value={editForm.date}
+                  onChange={(e) => setEditForm({ ...editForm, date: e.target.value })}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="editSlot">Time Slot</label>
+                <select
+                  id="editSlot"
+                  className="form-control"
+                  value={editForm.timeSlot}
+                  onChange={(e) => setEditForm({ ...editForm, timeSlot: e.target.value })}
+                >
+                  {TIME_SLOTS.map((slot) => (
+                    <option key={slot} value={slot}>
+                      {slot}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="editPhone">Phone</label>
+                <input
+                  id="editPhone"
+                  type="tel"
+                  className="form-control"
+                  value={editForm.phone}
+                  onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="editReason">Reason / Notes</label>
+                <textarea
+                  id="editReason"
+                  className="form-control"
+                  value={editForm.reason}
+                  onChange={(e) => setEditForm({ ...editForm, reason: e.target.value })}
+                />
+              </div>
+
+              <div className="modal-actions">
+                <button
+                  type="button"
+                  className="btn btn-soft btn-sm"
+                  onClick={() => setEditing(null)}
+                >
+                  Close
+                </button>
+                <button type="submit" className="btn btn-primary btn-sm">
+                  Save Changes
+                </button>
+              </div>
+            </form>
           </div>
+        </div>
+      )}
+    </div>
   );
 }
