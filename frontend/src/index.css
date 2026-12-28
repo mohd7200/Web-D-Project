@@ -411,3 +411,51 @@ textarea {
   font-size: 0.95rem;
 }
 
+/* ---------- Specialty Grid ---------- */
+.specialty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.specialty-card {
+  background: var(--white);
+  border: 1.5px solid var(--brown-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px 14px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.specialty-card:hover {
+  background: var(--brown-dark);
+  color: var(--white);
+  border-color: var(--brown-dark);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.specialty-emoji {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  border-radius: 16px;
+  background: var(--cream-bg);
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.specialty-card:hover .specialty-emoji {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.08);
+}
+
+.specialty-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
