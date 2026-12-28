@@ -250,3 +250,19 @@ textarea {
   width: 100%;
 }
 
+/* ---------- Curved Card (Base Hover Style) ---------- */
+.card {
+  background: var(--white);
+  border: 1.5px solid var(--brown-soft);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--brown-accent);
+}
+
