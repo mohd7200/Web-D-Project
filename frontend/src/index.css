@@ -859,3 +859,31 @@ textarea.form-control {
   align-items: center;
 }
 
+/* ---------- Status Badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.77rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.badge-pending {
+  background: #fdf2e3;
+  color: #8f5416;
+  border-color: #eed0a7;
+}
+
+.badge-confirmed {
+  background: #edf5ea;
+  color: #2f612b;
+  border-color: #c2dec0;
+}
+
+.badge-cancelled {
+  background: #fbeceb;
+  color: #8c342b;
+  border-color: #e8c0bc;
+}
+
