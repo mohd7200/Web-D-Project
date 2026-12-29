@@ -908,3 +908,44 @@ textarea.form-control {
   border-color: #e8c0bc;
 }
 
+/* ---------- Auth Card ---------- */
+.auth-wrapper {
+  max-width: 440px;
+  margin: 24px auto;
+}
+
+.auth-card h1 {
+  color: var(--brown-dark);
+  font-size: 1.65rem;
+  margin-bottom: 4px;
+}
+
+.auth-card > p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.demo-box {
+  margin-top: 16px;
+  background: var(--cream-bg);
+  border: 1px dashed var(--brown-accent);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 0.83rem;
+  color: var(--brown-dark);
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.auth-switch a {
+  color: var(--brown-dark);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
