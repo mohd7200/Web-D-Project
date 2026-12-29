@@ -1048,3 +1048,18 @@ textarea.form-control {
   margin-top: 8px;
 }
 
+/* ---------- Empty & Loading ---------- */
+.empty-state {
+  text-align: center;
+  padding: 46px 24px;
+  background: var(--white);
+  border: 1.5px dashed var(--brown-accent);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+}
+
+.empty-state h3 {
+  color: var(--brown-dark);
+  margin-bottom: 6px;
+}
+
