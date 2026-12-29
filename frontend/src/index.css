@@ -765,3 +765,97 @@ textarea.form-control {
   font-size: 1rem;
 }
 
+/* ---------- Appointments Page ---------- */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mini-stat {
+  background: var(--white);
+  border: 1.5px solid var(--brown-soft);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.22s ease;
+}
+
+.mini-stat:hover {
+  transform: translateY(-4px);
+  border-color: var(--brown-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.mini-stat .num {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+}
+
+.mini-stat .lbl {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.appointments-list {
+  display: grid;
+  gap: 16px;
+}
+
+.appt-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.appt-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.appt-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.appt-head h3 {
+  font-size: 1.1rem;
+  color: var(--brown-dark);
+}
+
+.appt-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.appt-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.info-chip {
+  background: var(--cream-bg);
+  border: 1px solid var(--brown-soft);
+  color: var(--brown-dark);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.appt-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
