@@ -3,7 +3,8 @@
 A simple, beginner-friendly **MERN Stack** (MongoDB, Express.js, React.js, Node.js) web application for browsing doctors, booking clinic appointments, and managing appointment status. Built with a clean **Brown & White** theme, **curved cards**, and smooth **hover effects**.
 
 ## Live Deployment Link
-- **Live Demo:** _Pending deployment (to be added after hosting)_
+- **Live Demo:** https://medicare-web-d-project.vercel.app
+- **GitHub Repository:** https://github.com/mohd7200/Web-D-Project
 
 ## Features
 - **Home Page:** Overview of MediCare, specialties, featured doctors, and how booking works.
