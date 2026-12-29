@@ -1063,3 +1063,42 @@ textarea.form-control {
   margin-bottom: 6px;
 }
 
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--brown-dark);
+  color: #f3e8de;
+  margin-top: auto;
+  padding: 28px 20px;
+}
+
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer strong {
+  color: var(--white);
+  font-size: 1.05rem;
+}
+
+.footer p {
+  font-size: 0.85rem;
+  color: #d9c5b4;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  font-size: 0.88rem;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
