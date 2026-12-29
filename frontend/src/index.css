@@ -887,3 +887,24 @@ textarea.form-control {
   border-color: #e8c0bc;
 }
 
+/* ---------- Alerts ---------- */
+.alert {
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  border: 1.5px solid transparent;
+}
+
+.alert-success {
+  background: #edf5ea;
+  color: #2f612b;
+  border-color: #c2dec0;
+}
+
+.alert-error {
+  background: #fbeceb;
+  color: #8c342b;
+  border-color: #e8c0bc;
+}
+
